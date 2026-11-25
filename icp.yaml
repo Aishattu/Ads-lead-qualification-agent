@@ -1,0 +1,60 @@
+# =====================================================================
+#  PipelinePilot: lead qualification rules (fictional portfolio company)
+#  Edit this file to change the rules. No code changes needed.
+# =====================================================================
+
+company:
+  name: PipelinePilot
+  what_we_sell: >
+    AI call coaching software for B2B sales teams. It listens to sales calls
+    and gives reps feedback. Around $20k per year.
+  competitors: [Gong, Chorus, Avoma, Jiminny, Wingman, Salesloft, Outreach]
+
+# ---------------------------------------------------------------------
+#  ICP: the company is a FIT only if ALL of these are true
+# ---------------------------------------------------------------------
+icp:
+  industries: "SaaS, software, tech, or B2B services (agencies, consulting, IT services)"
+  min_employees: 100
+  max_employees: 2000
+  countries: [United States, Canada, United Kingdom]
+  min_sales_team: 10      # from the form's "sales team size" answer
+
+# The person counts as a decision maker if their title is one of these (or clearly equivalent)
+decision_maker_titles: >
+  Founder, Co-founder, Owner, CEO, CRO, Chief Revenue/Sales Officer,
+  VP or SVP of Sales, Head of Sales, Director of Sales, Head or Director of
+  Sales Enablement, Head or Director of Revenue Operations (RevOps)
+
+# ---------------------------------------------------------------------
+#  TIERS (checked in this order)
+#   Disqualified : B2C company, student/job seeker, competitor, spam or fake,
+#                  or company outside the target countries
+#   Tier A       : company fits ICP + decision maker + starting within 3 months
+#   Tier B       : company fits ICP, but not a decision maker OR just researching
+#   Tier C       : everything else (partial fit)
+#  HubSpot workflow: A -> Senior SDR, B and C -> SDR round robin, Disqualified -> nurture sequence
+# ---------------------------------------------------------------------
+soon_timelines: [this_month, within_3_months]
+
+# ---------------------------------------------------------------------
+#  FIT SCORE (0 to 100%): each check the lead passes adds its points.
+#  Must add up to 100. Disqualified leads score 0%. Unknown = 0 points.
+#  The score is extra information; the TIER still comes from the rules above.
+# ---------------------------------------------------------------------
+score_weights:
+  industry: 20
+  company_size: 20
+  decision_maker: 20
+  country: 15
+  sales_team: 15
+  timeline: 10
+
+# Leads in these tiers are posted in the SDR Slack channel
+post_to_slack: [Tier A, Tier B, Tier C]
+
+# Fictional weekly ad spend, used for "cost per qualified lead" in the weekly report.
+# Leave at 0 to hide the cost columns.
+weekly_ad_spend:
+  linkedin: 3000
+  meta: 1500

@@ -1,0 +1,79 @@
+# PipelinePilot Lead Qualification Agent
+
+*Portfolio project. PipelinePilot is a fictional B2B SaaS company (AI call coaching for sales teams).*
+
+Leads come from two landing page forms, one for LinkedIn ads and one for Meta ads.
+Each submission goes to HubSpot (as usual) **and** to this agent. Within about 2 minutes the agent:
+
+1. **Researches** the company on the web (Claude + web search), with a source for every fact
+2. **Decides the tier** with fixed rules (`app/tiering.py`), so the same facts always give the same tier
+3. **Writes the tier** onto the HubSpot contact (`lead_qualification`), so a **HubSpot workflow** assigns the SDR
+4. **Posts the lead** in the SDR Slack channel, with the details and the reason
+
+Every Monday a cron job sends the manager a Slack DM comparing LinkedIn and Meta:
+leads, tiers, qualified rate, and cost per qualified lead.
+
+## Tiers
+
+The company **fits the ICP** if it is B2B in SaaS, tech or B2B services, has 100 to 2,000 employees,
+is based in the US, Canada or UK, and has a sales team of 10+. (All editable in `icp.yaml`.)
+
+| Tier | Rule | HubSpot workflow |
+|---|---|---|
+| Tier A | Fits ICP + decision maker + starting within 3 months | Senior SDR |
+| Tier B | Fits ICP, but not a decision maker or just researching | Round robin, SDR 2 and SDR 3 |
+| Tier C | Partial fit | Round robin, SDR 2 and SDR 3 |
+| Disqualified | B2C, student, competitor, spam, outside target countries | Nurture sequence |
+
+Every lead also gets a **fit score (0 to 100%)**: industry 20, company size 20, decision maker 20,
+country 15, sales team 15, timeline 10 (weights in `icp.yaml`). Disqualified = 0%.
+The tier decides who calls; the score shows how close the lead is to a perfect fit,
+and the weekly report compares the average score per source.
+
+Why split AI and rules: Claude finds the facts (what it's good at); plain code applies the rules
+(predictable and auditable). Assignment lives in HubSpot so the sales team can change it without code.
+
+## Speed
+
+The form gets an instant reply. Research + tiering has a hard 4 minute limit
+(`LEAD_TIME_LIMIT_SECONDS`). If research runs out of time, the lead is tiered from the form answers
+and flagged "research incomplete" in Slack.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `icp.yaml` | ICP, decision maker titles, competitors, Slack tiers, fictional ad spend |
+| `app/main.py` | Webhook (`POST /webhook?key=...`) |
+| `app/agent.py` | Claude research + fact extraction, within the time limit |
+| `app/tiering.py` | The tier rules |
+| `app/hubspot.py` | Update the contact, search leads for the report |
+| `app/slack.py` | Slack messages |
+| `app/weekly_report.py` | Monday report (`python -m app.weekly_report --dry-run` to preview) |
+| `scripts/send_test_leads.py` | 16 fake leads covering every tier and both sources |
+| `render.yaml` | Render: web service + weekly cron job |
+
+## Setup
+
+**HubSpot**
+1. Create three contact properties: `lead_qualification` (dropdown: Tier A, Tier B, Tier C, Disqualified),
+   `ad_source` (single-line text) and `lead_fit_score` (number). Map each form's hidden `source` field to `ad_source`.
+2. Create a Service Key (Settings > Integrations > Service Keys) with scopes
+   `crm.objects.contacts.read` and `crm.objects.contacts.write`.
+3. Build a workflow: trigger "Lead Qualification is known", branch on its value:
+   Tier A → set owner to Senior SDR, Tier B and C → rotate owner between SDR 2 and SDR 3,
+   Disqualified → enroll in the nurture sequence.
+
+**Slack**
+1. Create a Slack app (api.slack.com/apps) with bot scope `chat:write`, install it, copy the `xoxb-` token.
+2. Invite the app to the SDR channel. Copy the channel ID and the manager's member ID.
+
+**Render**
+1. Push this repo to GitHub, then Render > New > Blueprint > pick the repo.
+2. Fill in the env vars (see `render.yaml`). The webhook link is
+   `https://<service>.onrender.com/webhook?key=<WEBHOOK_SECRET>`.
+
+**Test**
+```bash
+python scripts/send_test_leads.py "https://<service>.onrender.com/webhook?key=<WEBHOOK_SECRET>" --only 3
+```
