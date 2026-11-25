@@ -1,6 +1,6 @@
-"""Sends fake demo-request leads to the webhook, as if they came from the two forms.
+"""Sends test demo-request leads to the webhook, as if they came from the two forms.
 
-People are invented; companies are real, so the research step has something real to find.
+Test contacts are at real companies, so the research step has something real to find.
 Every email is @example.com, so nothing can ever reach a real person's inbox
 (important if a HubSpot nurture sequence picks them up).
 

@@ -1,5 +1,5 @@
 # =====================================================================
-#  PipelinePilot: lead qualification rules (fictional portfolio company)
+#  PipelinePilot: lead qualification rules
 #  Edit this file to change the rules. No code changes needed.
 # =====================================================================
 
@@ -53,7 +53,7 @@ score_weights:
 # Leads in these tiers are posted in the SDR Slack channel
 post_to_slack: [Tier A, Tier B, Tier C]
 
-# Fictional weekly ad spend, used for "cost per qualified lead" in the weekly report.
+# Weekly ad spend per channel (update each week), used for "cost per qualified lead" in the weekly report.
 # Leave at 0 to hide the cost columns.
 weekly_ad_spend:
   linkedin: 3000

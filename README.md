@@ -1,6 +1,7 @@
 # PipelinePilot Lead Qualification Agent
 
-
+Inbound lead qualification for **PipelinePilot**, a B2B SaaS company selling AI call coaching to sales teams.
+The goal: find out which paid channel (LinkedIn or Meta) brings the best leads, and get every good lead to an SDR within minutes.
 
 Leads come from two landing page forms, one for LinkedIn ads and one for Meta ads.
 Each submission goes to HubSpot (as usual) **and** to this agent. Within about 2 minutes the agent:
@@ -43,14 +44,14 @@ and flagged "research incomplete" in Slack.
 
 | File | What it is |
 |---|---|
-| `icp.yaml` | ICP, decision maker titles, competitors, Slack tiers, fictional ad spend |
+| `icp.yaml` | ICP, decision maker titles, competitors, Slack tiers, weekly ad spend |
 | `app/main.py` | Webhook (`POST /webhook?key=...`) |
 | `app/agent.py` | Claude research + fact extraction, within the time limit |
 | `app/tiering.py` | The tier rules |
 | `app/hubspot.py` | Update the contact, search leads for the report |
 | `app/slack.py` | Slack messages |
 | `app/weekly_report.py` | Monday report (`python -m app.weekly_report --dry-run` to preview) |
-| `scripts/send_test_leads.py` | 16 fake leads covering every tier and both sources |
+| `scripts/send_test_leads.py` | 16 test leads covering every tier and both sources |
 | `render.yaml` | Render: web service + weekly cron job |
 
 ## Setup
