@@ -52,7 +52,8 @@ and flagged "research incomplete" in Slack.
 | `app/slack.py` | Slack messages |
 | `app/weekly_report.py` | Monday report (`python -m app.weekly_report --dry-run` to preview) |
 | `scripts/send_test_leads.py` | 16 test leads covering every tier and both sources |
-| `render.yaml` | Render: web service + weekly cron job |
+| `render.yaml` | Render: the webhook service (free plan) |
+| `.github/workflows/weekly-report.yml` | Runs the Monday report on GitHub Actions (free) |
 
 ## Setup
 

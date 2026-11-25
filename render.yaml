@@ -1,42 +1,29 @@
-envVarGroups:
-  - name: lead-qualification
-    envVars:
-      - key: PYTHON_VERSION
-        value: "3.12.7"
-      - key: ANTHROPIC_API_KEY
-        sync: false              # paste in Render, never in code
-      - key: HUBSPOT_SERVICE_KEY
-        sync: false              # HubSpot > Settings > Integrations > Service Keys
-      - key: HUBSPOT_PORTAL_ID
-        sync: false              # your HubSpot account ID (for "Open in HubSpot" links)
-      - key: SLACK_BOT_TOKEN
-        sync: false              # xoxb-... from your Slack app
-      - key: SLACK_SDR_CHANNEL
-        sync: false              # channel ID, e.g. C0123ABCD
-      - key: SLACK_MANAGER_USER
-        sync: false              # manager's Slack member ID, e.g. U0123ABCD
-
 services:
-  # 1. The webhook: qualifies every lead as it comes in
+  # The webhook: qualifies every lead as it comes in.
+  # Free plan: sleeps after 15 min without traffic. Keep it awake with a free
+  # uptime checker (e.g. UptimeRobot) visiting /health every 10 minutes.
+  # The weekly report runs on GitHub Actions (.github/workflows/weekly-report.yml).
   - type: web
     name: lead-qualification-webhook
     runtime: python
-    plan: starter          # $7/month. The free plan sleeps and can miss leads.
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
       - key: WEBHOOK_SECRET
         generateValue: true      # random secret that goes in the webhook link
-      - fromGroup: lead-qualification
-
-  # 2. The weekly report: Mondays 14:00 UTC (9am New York in winter, 10am in summer)
-  - type: cron
-    name: lead-qualification-weekly-report
-    runtime: python
-    plan: starter
-    schedule: "0 14 * * 1"
-    buildCommand: pip install -r requirements.txt
-    startCommand: python -m app.weekly_report
-    envVars:
-      - fromGroup: lead-qualification
+      - key: ANTHROPIC_API_KEY
+        sync: false              # paste in Render, never in code
+      - key: HUBSPOT_SERVICE_KEY
+        sync: false
+      - key: HUBSPOT_PORTAL_ID
+        sync: false
+      - key: SLACK_BOT_TOKEN
+        sync: false
+      - key: SLACK_SDR_CHANNEL
+        sync: false
+      - key: SLACK_MANAGER_USER
+        sync: false
