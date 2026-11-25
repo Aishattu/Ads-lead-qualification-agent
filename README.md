@@ -1,6 +1,6 @@
 # PipelinePilot Lead Qualification Agent
 
-*Portfolio project. PipelinePilot is a fictional B2B SaaS company (AI call coaching for sales teams).*
+
 
 Leads come from two landing page forms, one for LinkedIn ads and one for Meta ads.
 Each submission goes to HubSpot (as usual) **and** to this agent. Within about 2 minutes the agent:
