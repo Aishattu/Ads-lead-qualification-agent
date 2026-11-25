@@ -12,6 +12,7 @@ Usage:
 import json
 import sys
 import time
+import urllib.parse
 import urllib.request
 
 # (first, last, title, company, website, sales_team_size, start_timeline, source, what it tests)
@@ -59,6 +60,10 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     url = sys.argv[1]
+    # Encode the key so characters like "+" survive inside the link
+    if "key=" in url:
+        base, key = url.split("key=", 1)
+        url = base + "key=" + urllib.parse.quote(urllib.parse.unquote(key), safe="")
     leads = LEADS
     if "--only" in sys.argv:
         leads = LEADS[: int(sys.argv[sys.argv.index("--only") + 1])]

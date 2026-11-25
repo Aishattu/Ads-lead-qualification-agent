@@ -157,6 +157,7 @@ def health():
 @app.post("/webhook")
 async def webhook(request: Request, background: BackgroundTasks):
     given = request.query_params.get("key") or request.headers.get("x-webhook-secret", "")
+    given = given.replace(" ", "+")  # a "+" in a link arrives as a space
     if not WEBHOOK_SECRET or not secrets.compare_digest(given, WEBHOOK_SECRET):
         raise HTTPException(status_code=401, detail="bad or missing key")
 
