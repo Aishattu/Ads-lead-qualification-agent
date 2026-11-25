@@ -167,6 +167,9 @@ Research notes:
 
 Fill in every field:
 - employee_count: best single number from the notes (midpoint of a range), null if not found
+- is_b2c: true if the company sells to consumers. If research found nothing, judge from the
+  company name and form answers when it's obvious (a bakery, salon, restaurant, shop or
+  consumer brand is B2C)
 - industry_fit: true if the company is in: {icp['industries']}
 - country_in_target: true if headquartered in {', '.join(icp['countries'])}; false if clearly elsewhere; null if unknown
 - sales_team_fit: true if the form's sales team size answer means {icp['min_sales_team']}+ sales reps
