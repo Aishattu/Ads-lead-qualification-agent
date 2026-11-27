@@ -65,12 +65,6 @@ Landing page form (hidden field: source = linkedin / meta)
 | Tier B and C | Rotate record to owner (round robin across the SDRs) |
 | Not Qualified | Enroll in the nurture sequence |
 
-## Speed
-
-The form gets an instant reply. Research + tiering has a hard 4 minute limit
-(`LEAD_TIME_LIMIT_SECONDS`). If research runs out of time, the lead is tiered from the form answers
-and flagged "research incomplete" in Slack.
-
 ## Files
 
 | File | What it is |
@@ -104,13 +98,7 @@ and flagged "research incomplete" in Slack.
 
 **Render**
 1. Push this repo to GitHub, then Render > New > Blueprint > pick the repo.
-2. Fill in the env vars (see `render.yaml`). The webhook link is
-   `https://<service>.onrender.com/webhook?key=<WEBHOOK_SECRET>`.
-
-**Test**
-```bash
-python scripts/send_test_leads.py "https://<service>.onrender.com/webhook?key=<WEBHOOK_SECRET>" --only 3
-```
+2. Fill in the env vars (see `render.yaml`). 
 
 ## Watch it run
 
