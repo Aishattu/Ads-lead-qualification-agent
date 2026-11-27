@@ -52,9 +52,3 @@ score_weights:
 
 # Leads in these tiers are posted in the SDR Slack channel
 post_to_slack: [Tier A, Tier B, Tier C]
-
-# Weekly ad spend per channel (update each week), used for "cost per qualified lead" in the weekly report.
-# Leave at 0 to hide the cost columns.
-weekly_ad_spend:
-  linkedin: 3000
-  meta: 1500

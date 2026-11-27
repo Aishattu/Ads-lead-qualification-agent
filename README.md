@@ -11,8 +11,10 @@ Each submission goes to HubSpot (as usual) **and** to this agent. Within about 2
 3. **Writes the tier** onto the HubSpot contact (`lead_qualification`), so a **HubSpot workflow** assigns the SDR
 4. **Posts the lead** in the SDR Slack channel, with the details and the reason
 
-Every Monday a cron job sends the manager a Slack DM comparing LinkedIn and Meta:
-leads, tiers, qualified rate, and cost per qualified lead.
+Every Monday the manager gets a Slack DM showing which channel brings more leads that match
+the ICP: leads per channel, how many match the ICP, and the average fit score. This is pre-sale
+qualification: it shows whether each ad is reaching the right audience, so the targeting and
+wording can be adjusted.
 
 ## Tiers
 
@@ -44,7 +46,7 @@ and flagged "research incomplete" in Slack.
 
 | File | What it is |
 |---|---|
-| `icp.yaml` | ICP, decision maker titles, competitors, Slack tiers, weekly ad spend |
+| `icp.yaml` | ICP, decision maker titles, competitors, Slack tiers, score weights |
 | `app/main.py` | Webhook (`POST /webhook?key=...`) |
 | `app/agent.py` | Claude research + fact extraction, within the time limit |
 | `app/tiering.py` | The tier rules |

@@ -33,6 +33,5 @@ def load_icp(path: Path = ICP_PATH) -> dict:
     bad = [t for t in cfg["post_to_slack"] if t not in TIERS]
     if bad:
         raise ValueError(f"icp.yaml post_to_slack has unknown tiers: {bad}")
-    cfg.setdefault("weekly_ad_spend", {})
     cfg["company"].setdefault("competitors", [])
     return cfg
