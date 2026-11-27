@@ -8,7 +8,8 @@ Each submission goes to HubSpot (as usual) **and** to this agent. Within about 2
 
 1. **Researches** the company on the web (Claude + web search), with a source for every fact
 2. **Decides the tier** with fixed rules (`app/tiering.py`), so the same facts always give the same tier
-3. **Writes the tier** onto the HubSpot contact (`lead_qualification`), so a **HubSpot workflow** assigns the SDR
+3. **Writes the tier** onto the HubSpot contact (`lead_qualification`), so a **HubSpot workflow** assigns the SDR,
+   and adds a **note** to the contact record with the details and the reason
 4. **Posts the lead** in the SDR Slack channel, with the details and the reason
 
 Every Monday the manager gets a Slack DM showing which channel brings more leads that match

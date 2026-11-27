@@ -50,6 +50,28 @@ def post(channel: str, text: str) -> bool:
         return False
 
 
+def note_html(lead: dict) -> str:
+    """The same details as the Slack alert, as a note for the HubSpot contact record."""
+    from html import escape as e
+    f = lead["facts"]
+    emp = f.get("employee_count")
+    rows = [
+        f"<strong>Lead qualification: {e(lead['tier'])} · {lead.get('score', 0)}% fit</strong> "
+        f"({e(SOURCE_NAMES.get(lead['source'], lead['source']))} lead)",
+        f"{e(f.get('person_name') or lead.get('name') or 'Unknown')}, {e(f.get('person_title') or 'title unknown')} "
+        f"at {e(f.get('company_name') or 'unknown company')}",
+        f"{e(f.get('industry') or 'industry unknown')} | {f'{emp:,} employees' if emp else 'employees unknown'} | "
+        f"{e(f.get('country') or 'country unknown')}",
+        f"Decision maker: {'yes' if f.get('is_decision_maker') else 'no'} | "
+        f"Timeline: {TIMELINE_TEXT.get(f.get('timeline'), 'unknown')}",
+        f"Why: {e('; '.join(lead['reasons']))}",
+        e(f.get("summary", "")),
+    ]
+    if not lead["research_complete"]:
+        rows.append("Research incomplete (time limit). Tier based on the form answers only.")
+    return "".join(f"<p>{r}</p>" for r in rows)
+
+
 def lead_message(lead: dict) -> str:
     f = lead["facts"]
     emp = f.get("employee_count")

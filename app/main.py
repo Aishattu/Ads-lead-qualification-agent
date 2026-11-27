@@ -131,6 +131,10 @@ def process_lead(lead_id: str, source: str, fields: dict):
     try:
         contact_id = hubspot.set_tier(email, lead["tier"], source, lead["score"])
         lead["hubspot_url"] = hubspot.contact_url(contact_id)
+        try:
+            hubspot.add_note(contact_id, slack.note_html(lead))
+        except Exception as e:  # a missing note shouldn't stop the Slack alert
+            log.error("Lead %s: could not add HubSpot note: %s", lead_id, e)
     except Exception as e:
         log.exception("Lead %s: HubSpot update failed", lead_id)
         lead["hubspot_error"] = str(e)[:200]

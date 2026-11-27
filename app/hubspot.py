@@ -7,6 +7,7 @@ Contact properties used (create them once in HubSpot, see README):
   lead_qualification  dropdown: Tier A / Tier B / Tier C / Disqualified
   ad_source           text: linkedin / meta (the form's hidden field can map here too)
   lead_fit_score      number: 0 to 100 (fit score %)
+It also adds a note to the contact with the qualification details.
 """
 
 import json
@@ -92,6 +93,24 @@ def set_tier(email: str, tier: str, source: str, score: int | None = None, wait_
             if status == 200:
                 return str(data.get("id", ""))
         raise HubSpotError(f"HubSpot returned {status}: {data.get('message', data)}")
+
+
+def add_note(contact_id: str, html: str) -> str:
+    """Adds a note to the contact's record (timeline). Returns the note id."""
+    body = {
+        "properties": {
+            "hs_timestamp": str(int(time.time() * 1000)),
+            "hs_note_body": html,
+        },
+        "associations": [{
+            "to": {"id": str(contact_id)},
+            "types": [{"associationCategory": "HUBSPOT_DEFINED", "associationTypeId": 202}],  # note -> contact
+        }],
+    }
+    status, data = _request("POST", f"/crm/objects/{API_VERSION}/notes", body)
+    if status in (200, 201):
+        return str(data.get("id", ""))
+    raise HubSpotError(f"HubSpot note returned {status}: {data.get('message', data)}")
 
 
 def contact_url(contact_id: str) -> str:
