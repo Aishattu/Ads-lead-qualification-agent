@@ -37,6 +37,34 @@ and the weekly report compares the average score per source.
 Why split AI and rules: Claude finds the facts (what it's good at); plain code applies the rules
 (predictable and auditable). Assignment lives in HubSpot so the sales team can change it without code.
 
+## How it works
+
+```
+Landing page form (hidden field: source = linkedin / meta)
+   ├──> HubSpot (native form) ── creates the contact
+   └──> Agent webhook (Render)
+           1. Claude researches the company and person on the web
+           2. Rules in code decide the tier + fit score
+           3. Writes tier, score and source to the HubSpot contact, adds a note
+           4. Posts the lead in the SDR Slack channel
+                   │
+                   ▼
+        HubSpot workflow (below) assigns the SDR or enrolls in nurture
+                   │
+                   ▼
+        Every Monday: Slack DM to the manager, ICP match % per channel
+```
+
+**HubSpot routing workflow.** It triggers when the agent fills in Lead Qualification, then branches on the tier:
+
+![HubSpot workflow: Tier A to the Senior SDR, Tier B and C rotated across SDRs, Disqualified enrolled in a nurture sequence](docs/hubspot-workflow.png)
+
+| Branch | Action |
+|---|---|
+| Tier A | Edit record: contact owner = Senior SDR |
+| Tier B and C | Rotate record to owner (round robin across the SDRs) |
+| Not Qualified | Enroll in the nurture sequence |
+
 ## Speed
 
 The form gets an instant reply. Research + tiering has a hard 4 minute limit
@@ -56,7 +84,7 @@ and flagged "research incomplete" in Slack.
 | `app/weekly_report.py` | Monday report (`python -m app.weekly_report --dry-run` to preview) |
 | `scripts/send_test_leads.py` | 16 test leads covering every tier and both sources |
 | `render.yaml` | Render: the webhook service (free plan) |
-| `.github/workflows/weekly-report.yml` | Runs the Monday report on GitHub Actions (free) |
+| `docs/` | Screenshots |
 
 ## Setup
 
@@ -67,7 +95,7 @@ and flagged "research incomplete" in Slack.
    `crm.objects.contacts.read` and `crm.objects.contacts.write`.
 3. Build a workflow: trigger "Lead Qualification is known", branch on its value:
    Tier A → set owner to Senior SDR, Tier B and C → rotate owner between SDR 2 and SDR 3,
-   Disqualified → enroll in the nurture sequence.
+   Disqualified → enroll in the nurture sequence (see the screenshot above).
 
 **Slack**
 1. Create a Slack app (api.slack.com/apps) with bot scope `chat:write`, install it, copy the `xoxb-` token.
