@@ -84,7 +84,8 @@ and flagged "research incomplete" in Slack.
 | `app/weekly_report.py` | Monday report (`python -m app.weekly_report --dry-run` to preview) |
 | `scripts/send_test_leads.py` | 16 test leads covering every tier and both sources |
 | `render.yaml` | Render: the webhook service (free plan) |
-| `docs/` | Screenshots |
+| `docs/hubspot-workflow.png` | Screenshot of the HubSpot routing workflow |
+| `docs/workflow-animation.html` | Source of the animated walkthrough |
 
 ## Setup
 
@@ -110,3 +111,13 @@ and flagged "research incomplete" in Slack.
 ```bash
 python scripts/send_test_leads.py "https://<service>.onrender.com/webhook?key=<WEBHOOK_SECRET>" --only 3
 ```
+
+## Watch it run
+
+[**Watch it run**](https://claude.ai/artifact/BqrHxip4g4rvTwRgpV4anJ): an animated walkthrough of three example leads
+(Tier A, Tier B and Not Qualified) going from the form to research, tiering, HubSpot, Slack, the routing
+workflow and the Monday report.
+
+## Built with
+
+[Claude](https://www.anthropic.com/claude) (web search and web fetch tools) · [FastAPI](https://fastapi.tiangolo.com) · [HubSpot CRM API](https://developers.hubspot.com/docs/api/crm/understanding-the-crm) · [HubSpot Workflows](https://knowledge.hubspot.com/workflows) · [Slack](https://api.slack.com) · [Render](https://render.com)
