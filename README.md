@@ -52,7 +52,6 @@ country 15, sales team 15, timeline 10. Not Qualified leads score 0%.
 
 - **HubSpot never waits on the AI.** The webhook replies instantly and the research runs in the background, so the HubSpot step never times out.
 - **Updates the right contact.** HubSpot sends the contact's Record ID, so the agent updates that exact record instead of searching for it.
-- **Hard time limit.** Research stops after 4 minutes. If it doesn't finish, the Slack alert says "research incomplete" so an SDR checks the lead.
 - **Fails loudly.** If a lead can't be qualified, the SDR channel gets a warning with the error, so no lead disappears quietly.
 - **Rules you can audit.** The tier comes from code, not from the AI's opinion. Changing the ICP means editing `icp.yaml`, not a prompt.
 - **Protected webhook.** Requests without the secret key are rejected.
@@ -73,7 +72,7 @@ country 15, sales team 15, timeline 10. Not Qualified leads score 0%.
 
 **Render**
 1. Render > New > Blueprint > pick this repo (`render.yaml`).
-2. Fill in the environment variables. The webhook URL is `https://<service>.onrender.com/webhook?key=<WEBHOOK_SECRET>`.
+2. Fill in the environment variables (see `render.yaml`).
 
 **Weekly report**
 Schedule `python -m app.weekly_report` for Monday mornings. Add `--dry-run` to preview it without sending.
