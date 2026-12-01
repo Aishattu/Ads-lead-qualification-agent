@@ -1,11 +1,12 @@
 """Webhook server.
 
-POST /webhook?key=YOUR_SECRET   <- point both landing page forms here
+POST /webhook?key=YOUR_SECRET   <- the HubSpot workflow's "Send a webhook" step calls this
 GET  /health                    <- Render uses this to check the app is up
 
-The webhook answers the form right away ("received"), then in the background:
-research the company -> decide the tier -> write the tier to the HubSpot contact
--> post the lead in the SDR Slack channel. HubSpot workflows do the SDR assigning.
+The webhook answers HubSpot right away ("received"), then in the background:
+research the company -> decide the tier -> write the tier, score and a note to the
+HubSpot contact -> post the lead in the SDR Slack channel. The HubSpot workflow waits
+for the tier, then assigns the SDR.
 """
 
 import json
@@ -96,6 +97,14 @@ def find_email(fields: dict) -> str:
     return ""
 
 
+def find_contact_id(fields: dict) -> str:
+    """The HubSpot workflow sends the contact's Record ID as contact_id (or hs_object_id)."""
+    for k, v in fields.items():
+        if _last_key(k) in ("contact_id", "hs_object_id", "vid", "objectid") and str(v).strip().isdigit():
+            return str(v).strip()
+    return ""
+
+
 async def read_body(request: Request) -> dict:
     raw = await request.body()
     ctype = request.headers.get("content-type", "")
@@ -129,7 +138,8 @@ def process_lead(lead_id: str, source: str, fields: dict):
     lead.update(decide_tier(CFG, result["facts"]))
 
     try:
-        contact_id = hubspot.set_tier(email, lead["tier"], source, lead["score"])
+        contact_id = hubspot.set_tier(email, lead["tier"], source, lead["score"],
+                                      contact_id=find_contact_id(fields))
         lead["hubspot_url"] = hubspot.contact_url(contact_id)
         try:
             hubspot.add_note(contact_id, slack.note_html(lead))

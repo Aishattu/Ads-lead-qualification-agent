@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 590" width="1000" height="590" role="img" aria-labelledby="t d">
+  <title id="t">How the Ads Lead Qualification Agent works</title>
+  <desc id="d">A lead fills in a landing page form. The HubSpot workflow sends the lead to the agent on Render with a webhook. Claude researches the company, fixed rules pick the tier and fit score, and the agent writes them back to the HubSpot contact with a note and posts an alert in Slack. The HubSpot workflow waits for the tier, then assigns Tier A to the Senior SDR, Tier B and C to a round robin, and Not Qualified leads to a nurture sequence. Every Monday the manager gets a Slack report of ICP match by channel.</desc>
+  <style>
+    .bg { fill: #F4F6F9; }
+    .node { fill: #FFFFFF; stroke: #D3DAE3; stroke-width: 1.2; }
+    .eyebrow { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; }
+    .title { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #15212B; }
+    .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #5B6B7A; }
+    .h1 { font: 700 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #15212B; }
+    .label { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #5B6B7A; }
+    .pill { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #FFFFFF; }
+    .brand { font: 800 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #15212B; letter-spacing: .01em; }
+    .form { fill: #2F5FB8; } .py { fill: #2F6F8F; } .claude { fill: #B85A37; } .hub { fill: #D9532E; } .slack { fill: #611F69; }
+    .flow-line { stroke: #2F7D8C; stroke-width: 2; fill: none; stroke-dasharray: 6 5; animation: march 0.9s linear infinite; }
+    .back-line { stroke: #7A2E7E; stroke-width: 2; fill: none; stroke-dasharray: 6 5; animation: march 0.9s linear infinite; }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; transform-origin: 520px 362px; }
+    @keyframes march { to { stroke-dashoffset: -22; } }
+    @keyframes pulse { 0%, 55%, 100% { transform: scale(1); } 70% { transform: scale(1.06); } }
+    @media (prefers-reduced-motion: reduce) { .flow-line, .back-line, .pulse { animation: none; } .dot { display: none; } }
+  </style>
+  <defs>
+    <marker id="aFlow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F7D8C"/></marker>
+    <marker id="aBack" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7A2E7E"/></marker>
+    <path id="mainPath" d="M110,198 L890,198"/>
+    <path id="backArc" d="M890,150 C890,108 872,98 830,98 L365,98 C323,98 305,108 305,146"/>
+    <path id="delayPath" d="M305,246 L305,290 L110,290 L110,326"/>
+    <path id="slackPath" d="M890,246 L890,326"/>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1000" height="590" rx="16"/>
+  <text class="h1" x="30" y="46">How the Ads Lead Qualification Agent works</text>
+
+  <!-- results written back to HubSpot -->
+  <use href="#backArc" class="back-line" marker-end="url(#aBack)"/>
+  <text class="label" x="598" y="88" text-anchor="middle">Tier, fit score, source + a note written back to the HubSpot contact</text>
+  <circle class="dot" r="5" fill="#7A2E7E"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#backArc"/></animateMotion></circle>
+
+  <!-- main flow connectors -->
+  <line class="flow-line" x1="192" y1="198" x2="221" y2="198" marker-end="url(#aFlow)"/>
+  <line class="flow-line" x1="387" y1="198" x2="416" y2="198" marker-end="url(#aFlow)"/>
+  <line class="flow-line" x1="582" y1="198" x2="611" y2="198" marker-end="url(#aFlow)"/>
+  <line class="flow-line" x1="777" y1="198" x2="806" y2="198" marker-end="url(#aFlow)"/>
+  <circle class="dot" r="5" fill="#2F7D8C"><animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#mainPath"/></animateMotion></circle>
+
+  <!-- row 1 -->
+  <g>
+    <rect class="node" x="30" y="150" width="160" height="96" rx="10"/>
+    <text class="eyebrow form" x="46" y="174">LANDING PAGE</text>
+    <text class="title" x="46" y="198">Lead fills form</text>
+    <text class="sub" x="46" y="218">From a LinkedIn or</text>
+    <text class="sub" x="46" y="233">Meta ad</text>
+  </g>
+  <g>
+    <rect class="node" x="225" y="150" width="160" height="96" rx="10"/>
+    <text class="eyebrow hub" x="241" y="174">HUBSPOT</text>
+    <text class="title" x="241" y="198">Workflow starts</text>
+    <text class="sub" x="241" y="218">Form submitted,</text>
+    <text class="sub" x="241" y="233">sends a webhook</text>
+  </g>
+  <g>
+    <rect class="node" x="420" y="150" width="160" height="96" rx="10"/>
+    <text class="eyebrow py" x="436" y="174">main.py · RENDER</text>
+    <text class="title" x="436" y="198">Webhook</text>
+    <text class="sub" x="436" y="218">Replies “received”</text>
+    <text class="sub" x="436" y="233">instantly</text>
+  </g>
+  <g>
+    <rect class="node" x="615" y="150" width="160" height="96" rx="10"/>
+    <text class="eyebrow claude" x="631" y="174">agent.py</text>
+    <text class="title" x="631" y="198">Claude Opus 5.5</text>
+    <text class="sub" x="631" y="218">Researches the</text>
+    <text class="sub" x="631" y="233">company on the web</text>
+  </g>
+  <g>
+    <rect class="node" x="810" y="150" width="160" height="96" rx="10"/>
+    <text class="eyebrow py" x="826" y="174">tiering.py</text>
+    <text class="title" x="826" y="198">Rules pick the tier</text>
+    <text class="sub" x="826" y="218">Same facts, same tier,</text>
+    <text class="sub" x="826" y="233">plus a fit score %</text>
+  </g>
+
+  <!-- HubSpot waits, then routes -->
+  <use href="#delayPath" class="flow-line" marker-end="url(#aFlow)"/>
+  <circle class="dot" r="5" fill="#2F7D8C"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#delayPath"/></animateMotion></circle>
+  <line class="flow-line" x1="192" y1="374" x2="221" y2="374" marker-end="url(#aFlow)"/>
+  <path class="flow-line" d="M387,374 C405,374 405,334 426,334" marker-end="url(#aFlow)"/>
+  <line class="flow-line" x1="387" y1="374" x2="426" y2="374" marker-end="url(#aFlow)"/>
+  <path class="flow-line" d="M387,374 C405,374 405,414 426,414" marker-end="url(#aFlow)"/>
+
+  <g>
+    <rect class="node" x="30" y="326" width="160" height="96" rx="10"/>
+    <text class="eyebrow hub" x="46" y="350">HUBSPOT</text>
+    <text class="title" x="46" y="374">Delay</text>
+    <text class="sub" x="46" y="394">Waits until the tier</text>
+    <text class="sub" x="46" y="409">is saved (max 5 min)</text>
+  </g>
+  <g>
+    <rect class="node" x="225" y="326" width="160" height="96" rx="10"/>
+    <text class="eyebrow hub" x="241" y="350">HUBSPOT</text>
+    <text class="title" x="241" y="374">Lead Tier branch</text>
+    <text class="sub" x="241" y="394">Assigns the contact</text>
+    <text class="sub" x="241" y="409">owner</text>
+  </g>
+  <g class="pulse">
+    <rect x="430" y="320" width="180" height="28" rx="6" fill="#1F7A4D"/>
+    <text class="pill" x="442" y="338">Tier A → Senior SDR</text>
+  </g>
+  <rect x="430" y="360" width="180" height="28" rx="6" fill="#2F5FB8"/>
+  <text class="pill" x="442" y="378">Tier B, C → round robin</text>
+  <rect x="430" y="400" width="180" height="28" rx="6" fill="#6B7480"/>
+  <text class="pill" x="442" y="418">Not Qualified → nurture</text>
+
+  <!-- Slack -->
+  <use href="#slackPath" class="flow-line" marker-end="url(#aFlow)"/>
+  <circle class="dot" r="5" fill="#2F7D8C"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#slackPath"/></animateMotion></circle>
+  <g>
+    <rect class="node" x="810" y="326" width="160" height="96" rx="10"/>
+    <text class="eyebrow slack" x="826" y="350">SLACK</text>
+    <text class="title" x="826" y="374">SDR channel alert</text>
+    <text class="sub" x="826" y="394">Tier, fit %, reason,</text>
+    <text class="sub" x="826" y="409">no one tagged</text>
+  </g>
+  <g>
+    <rect class="node" x="640" y="326" width="150" height="96" rx="10"/>
+    <text class="eyebrow slack" x="656" y="350">SLACK DM</text>
+    <text class="title" x="656" y="374">Monday report</text>
+    <text class="sub" x="656" y="394">ICP match % per</text>
+    <text class="sub" x="656" y="409">channel, to manager</text>
+  </g>
+
+  <!-- legend -->
+  <line class="flow-line" x1="30" y1="474" x2="66" y2="474"/>
+  <text class="label" x="76" y="478">Lead goes to the agent, then to the SDR team</text>
+  <line class="back-line" x1="30" y1="500" x2="66" y2="500"/>
+  <text class="label" x="76" y="504">Results saved on the HubSpot contact</text>
+  <text class="label" x="560" y="478">Form to SDR assigned: under 1 minute</text>
+  <text class="label" x="560" y="504">The AI finds facts. Fixed rules decide the tier.</text>
+
+  <!-- footer -->
+  <line x1="30" y1="540" x2="970" y2="540" stroke="#D3DAE3" stroke-width="1"/>
+  <text class="label" x="30" y="568">Python · FastAPI · Claude Opus 5.5 · HubSpot Workflows + CRM API · Slack · Render</text>
+  <text class="brand" x="970" y="569" text-anchor="end">AishaStreamlines</text>
+</svg>

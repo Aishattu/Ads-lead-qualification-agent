@@ -57,15 +57,32 @@ def _contacts(path: str = "") -> str:
     return f"/crm/objects/{API_VERSION}/contacts{path}"
 
 
-def set_tier(email: str, tier: str, source: str, score: int | None = None, wait_seconds: int = 60) -> str:
-    """Updates the contact found by email. The form creates the contact in HubSpot at the
-    same moment we get the webhook, so if it isn't there yet we wait and retry.
-    If it still doesn't exist after `wait_seconds`, we create it. Returns the contact id."""
-    if not email:
-        raise HubSpotError("lead has no email, can't match a HubSpot contact")
+def set_tier(email: str, tier: str, source: str, score: int | None = None, wait_seconds: int = 60,
+             contact_id: str = "") -> str:
+    """Updates the contact. When the HubSpot workflow sends the webhook it includes the
+    contact id, so we update that contact directly. Otherwise (a form posting straight to
+    the webhook) we find the contact by email, waiting for HubSpot to create it if needed,
+    and create it ourselves after `wait_seconds`. Returns the contact id."""
     props = {TIER_PROP: tier, SOURCE_PROP: source}
     if score is not None:
         props[SCORE_PROP] = score
+
+    if contact_id:
+        path = _contacts(f"/{urllib.parse.quote(str(contact_id))}")
+        status, data = _request("PATCH", path, {"properties": props})
+        if status == 400 and SCORE_PROP in json.dumps(data):
+            log.error("HubSpot has no '%s' property, saving tier without the score", SCORE_PROP)
+            props.pop(SCORE_PROP, None)
+            status, data = _request("PATCH", path, {"properties": props})
+        if status == 429 or status >= 500:
+            time.sleep(5)
+            status, data = _request("PATCH", path, {"properties": props})
+        if status == 200:
+            return str(data.get("id", contact_id))
+        log.warning("Contact id %s returned %s, falling back to email", contact_id, status)
+
+    if not email:
+        raise HubSpotError("lead has no email, can't match a HubSpot contact")
     path = _contacts(f"/{urllib.parse.quote(email)}?idProperty=email")
 
     waited = 0
