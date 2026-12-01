@@ -162,7 +162,7 @@ const STEPS=[
  {t:"Rules pick the tier",d:"Fixed rules + fit score %",who:"Agent",time:18},
  {t:"HubSpot updated",d:"Tier, score, source + a note",who:"Agent",time:19},
  {t:"Slack alert",d:"Posted in the SDR channel",who:"Agent",time:20},
- {t:"Workflow routes it",d:"Waits for the tier, then assigns",who:"HubSpot",time:22},
+ {t:"Workflow routes it",d:"Waits 5 min, then assigns",who:"HubSpot",time:300},
  {t:"Monday report",d:"ICP match % per channel",who:"Agent",time:null}
 ];
 const STEP_MS=4200;
@@ -223,9 +223,9 @@ function panelHTML(i,l){
    ${r(`<div class="card"><div class="chan"># sdr-leads</div><p style="margin:0;color:var(--muted)">Nothing posted for ${esc(l.first+" "+l.last)} (${l.tier}).</p></div>`)}`;
   case 5: {
    const hot=k=>l.route===k?"hot":"";
-   return `<h2>The HubSpot workflow routes the lead</h2><p class="lede">After sending the webhook, the workflow waits until Lead qualification has a value (up to 5 minutes), then branches on the tier. Sales can change the routing in HubSpot without touching code.</p>
+   return `<h2>The HubSpot workflow routes the lead</h2><p class="lede">After sending the webhook, the workflow waits 5 minutes so the agent can save the tier, then branches on it. Sales can change the routing in HubSpot without touching code.</p>
    <div class="flow">${r(`<svg viewBox="0 0 640 270" role="img" aria-label="Workflow: ${esc(l.routeText)}">
-    <rect class="box hot" x="215" y="10" width="210" height="44" rx="10"/><text x="320" y="37" text-anchor="middle" font-size="14" font-weight="600">Delay until tier is saved</text>
+    <rect class="box hot" x="215" y="10" width="210" height="44" rx="10"/><text x="320" y="37" text-anchor="middle" font-size="14" font-weight="600">Delay: 5 minutes</text>
     <path class="edge hot" d="M320 54 V84"/>
     <rect class="box hot" x="255" y="84" width="130" height="38" rx="10"/><text x="320" y="108" text-anchor="middle" font-size="14" font-weight="600">Lead Tier</text>
     <path class="edge ${hot("A")}" d="M320 122 C320 150 110 140 110 178"/>

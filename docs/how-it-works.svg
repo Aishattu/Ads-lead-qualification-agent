@@ -92,8 +92,8 @@
     <rect class="node" x="30" y="326" width="160" height="96" rx="10"/>
     <text class="eyebrow hub" x="46" y="350">HUBSPOT</text>
     <text class="title" x="46" y="374">Delay</text>
-    <text class="sub" x="46" y="394">Waits until the tier</text>
-    <text class="sub" x="46" y="409">is saved (max 5 min)</text>
+    <text class="sub" x="46" y="394">Waits 5 minutes for</text>
+    <text class="sub" x="46" y="409">the agent’s results</text>
   </g>
   <g>
     <rect class="node" x="225" y="326" width="160" height="96" rx="10"/>
@@ -134,7 +134,7 @@
   <text class="label" x="76" y="478">Lead goes to the agent, then to the SDR team</text>
   <line class="back-line" x1="30" y1="500" x2="66" y2="500"/>
   <text class="label" x="76" y="504">Results saved on the HubSpot contact</text>
-  <text class="label" x="560" y="478">Form to SDR assigned: under 1 minute</text>
+  <text class="label" x="560" y="478">Slack alert in ~30 seconds, owner in 5 minutes</text>
   <text class="label" x="560" y="504">The AI finds facts. Fixed rules decide the tier.</text>
 
   <!-- footer -->

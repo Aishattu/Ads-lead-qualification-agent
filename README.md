@@ -17,7 +17,7 @@ and writes them back to the contact. HubSpot then assigns the right SDR, and the
 
 | Problem | What the agent does |
 |---|---|
-| Good leads wait | Form to SDR assigned in under 1 minute, with the research already done |
+| Good leads wait | The SDR team sees the lead in Slack within about 30 seconds, and HubSpot assigns the owner 5 minutes after the form, with the research already done |
 | Every lead looks the same | Each lead gets a tier (A, B, C or Not Qualified), a fit score from 0 to 100%, and the reason, saved as a note on the contact |
 | Nobody knows which ad is working | Every Monday the manager gets a Slack DM: leads per channel, how many match the ICP, and the average fit score |
 
@@ -29,7 +29,7 @@ and writes them back to the contact. HubSpot then assigns the right SDR, and the
 4. **Fixed rules pick the tier** (`app/tiering.py`). The AI finds the facts, plain code applies the rules, so the same facts always give the same tier.
 5. **Results go back to HubSpot** (`app/hubspot.py`): tier, fit score and source on the contact, plus a note with the details and the reason.
 6. **The SDR team gets a Slack alert** (`app/slack.py`) with the tier, fit score and reason. No one is tagged, because HubSpot decides the owner.
-7. **The HubSpot workflow routes the lead.** It waits until the tier is saved, then branches on it.
+7. **The HubSpot workflow routes the lead.** It waits 5 minutes so the agent has time to save the tier, then branches on it.
 
 ![How the Ads Lead Qualification Agent works](docs/how-it-works.svg)
 
@@ -62,7 +62,7 @@ country 15, sales team 15, timeline 10. Not Qualified leads score 0%.
 1. Create three contact properties: `lead_qualification` (dropdown: Tier A, Tier B, Tier C, Disqualified),
    `ad_source` (single-line text) and `lead_fit_score` (number). Map each form's hidden `source` field to `ad_source`.
 2. Create a Service Key (Settings > Integrations > Service Keys) with `crm.objects.contacts.read` and `crm.objects.contacts.write`.
-3. Build the workflow: **Form submitted → Send a webhook → Delay until Lead qualification is known (max 5 min) → branch on Lead qualification**.
+3. Build the workflow: **Form submitted → Send a webhook → Delay 5 minutes → branch on Lead qualification**.
    In **Send a webhook**, use POST and the agent's URL, and send these keys: `contact_id` (Record ID), `email`, `firstname`, `lastname`,
    `jobtitle`, `company`, `website`, `ad_source`, `sales_team_size`, `start_timeline`.
 
