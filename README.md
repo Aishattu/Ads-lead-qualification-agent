@@ -94,12 +94,6 @@ Schedule `python -m app.weekly_report` for Monday mornings. Add `--dry-run` to p
 | `docs/workflow-animation.html` | Source of the animated walkthrough |
 | `.env.example` | Template for the keys (the real `.env` is never committed) |
 
-## Watch it run
-
-[**Watch it run**](https://claude.ai/artifact/BqrHxip4g4rvTwRgpV4anJ): an animated walkthrough of three example leads
-(Tier A, Tier B and Not Qualified) going from the form to research, tiering, HubSpot, Slack, the routing
-workflow and the Monday report.
-
 ## Built with
 
 [Claude](https://www.anthropic.com/claude) (web search and web fetch tools) · [Anthropic Python SDK](https://github.com/anthropics/anthropic-sdk-python) · [FastAPI](https://fastapi.tiangolo.com) · [HubSpot Workflows](https://knowledge.hubspot.com/workflows) · [HubSpot CRM API](https://developers.hubspot.com/docs/api/crm/understanding-the-crm) · [Slack](https://api.slack.com) · [Render](https://render.com)
